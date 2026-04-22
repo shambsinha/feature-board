@@ -1,0 +1,161 @@
+.dashboard {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.dashboard h2 {
+  margin-top: 0;
+  color: #1976d2;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: #f5f5f5;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat-card h3 {
+  margin: 0 0 0.5rem;
+  color: #333;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1976d2;
+}
+
+.dashboard-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.dashboard-section {
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+.dashboard-section h3 {
+  margin-top: 0;
+  color: #333;
+  font-size: 1.125rem;
+}
+
+.status-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.status-label {
+  min-width: 100px;
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.bar-container {
+  flex: 1;
+  height: 24px;
+  background: #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.status-count {
+  min-width: 30px;
+  text-align: right;
+  font-weight: 600;
+  color: #333;
+}
+
+.top-list,
+.recent-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.top-item,
+.recent-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.top-item:last-child,
+.recent-item:last-child {
+  border-bottom: none;
+}
+
+.top-rank {
+  font-weight: 700;
+  color: #1976d2;
+  min-width: 30px;
+}
+
+.top-title {
+  flex: 1;
+  color: #333;
+  font-size: 0.875rem;
+}
+
+.top-votes {
+  font-weight: 600;
+  color: #1976d2;
+}
+
+.recent-title {
+  flex: 1;
+  color: #333;
+  font-size: 0.875rem;
+}
+
+.recent-status {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: white;
+  text-transform: uppercase;
+}
+
+.recent-status.open { background: #4caf50; }
+.recent-status.in_progress { background: #ff9800; }
+.recent-status.completed { background: #2196f3; }
+.recent-status.rejected { background: #f44336; }
+
+.recent-date {
+  color: #999;
+  font-size: 0.75rem;
+  min-width: 80px;
+  text-align: right;
+}
