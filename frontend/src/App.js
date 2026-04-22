@@ -10,14 +10,12 @@ import './App.css';
 const API_BASE_URL = 'http://localhost:5000/api';
 
 function App() {
-  const [featureRequests, setFeatureRequests] = useState([]);
   const [error, setError] = useState(null);
   const [currentUser, setCurrentUser] = useState(null);
   const [showRegister, setShowRegister] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
 
   useEffect(() => {
-    fetchFeatureRequests();
     checkAuth();
   }, []);
 
@@ -55,36 +53,26 @@ function App() {
       });
   };
 
-  const fetchFeatureRequests = () => {
-    axios.get(`${API_BASE_URL}/feature-requests/`, { withCredentials: true })
-      .then(response => setFeatureRequests(response.data))
-      .catch(err => {
-        console.error('Error fetching feature requests:', err);
-        setError('Failed to load feature requests');
-      });
-  };
-
   const handleCreateFeatureRequest = (formData) => {
     if (!currentUser) {
       setError('Please login first');
       return;
     }
     
-    const dataWithUser = { ...formData, user_id: currentUser.id };
-    axios.post(`${API_BASE_URL}/feature-requests/`, dataWithUser, { withCredentials: true })
+    return axios.post(`${API_BASE_URL}/feature-requests/`, formData, { withCredentials: true })
       .then(response => {
-        setFeatureRequests([...featureRequests, response.data]);
         setError(null);
+        return response.data;
       })
       .catch(err => {
         console.error('Error creating feature request:', err);
         setError(err.response?.data?.error || 'Failed to create feature request');
+        throw err;
       });
   };
 
-  const handleVote = (frId, userId) => {
-    axios.post(`${API_BASE_URL}/votes/`, {
-      user_id: userId,
+  const handleVote = (frId) => {
+    return axios.post(`${API_BASE_URL}/votes/`, {
       feature_request_id: frId
     }, { withCredentials: true })
       .then(() => {
@@ -93,6 +81,19 @@ function App() {
       .catch(err => {
         console.error('Error voting:', err);
         setError(err.response?.data?.error || 'Failed to vote');
+        throw err;
+      });
+  };
+
+  const handleUnvote = (frId) => {
+    return axios.delete(`${API_BASE_URL}/votes/${frId}`, { withCredentials: true })
+      .then(() => {
+        setError(null);
+      })
+      .catch(err => {
+        console.error('Error unvoting:', err);
+        setError(err.response?.data?.error || 'Failed to unvote');
+        throw err;
       });
   };
 
@@ -142,9 +143,9 @@ function App() {
           <FeatureRequestForm onSubmit={handleCreateFeatureRequest} />
         )}
         <FeatureRequestList 
-          featureRequests={featureRequests}
           onVote={handleVote}
-          currentUserId={currentUser?.id}
+          onUnvote={handleUnvote}
+          isAuthenticated={!!currentUser}
         />
       </main>
     </div>

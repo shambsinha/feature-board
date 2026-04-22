@@ -5,7 +5,7 @@ import './CommentSection.css';
 
 const API_BASE_URL = 'http://localhost:5000/api';
 
-function CommentSection({ featureRequestId, currentUserId }) {
+function CommentSection({ featureRequestId, isAuthenticated }) {
   const [comments, setComments] = useState([]);
   const [newComment, setNewComment] = useState('');
   const [showComments, setShowComments] = useState(false);
@@ -37,7 +37,6 @@ function CommentSection({ featureRequestId, currentUserId }) {
         `${API_BASE_URL}/comments/`,
         {
           content: newComment,
-          user_id: currentUserId,
           feature_request_id: featureRequestId
         },
         { withCredentials: true }
@@ -79,16 +78,20 @@ function CommentSection({ featureRequestId, currentUserId }) {
             )}
           </div>
           
-          <form className="comment-form" onSubmit={handleSubmitComment}>
-            <textarea
-              value={newComment}
-              onChange={(e) => setNewComment(e.target.value)}
-              placeholder="Add a comment..."
-              maxLength={1000}
-              rows={3}
-            />
-            <button type="submit">Post Comment</button>
-          </form>
+          {isAuthenticated ? (
+            <form className="comment-form" onSubmit={handleSubmitComment}>
+              <textarea
+                value={newComment}
+                onChange={(e) => setNewComment(e.target.value)}
+                placeholder="Add a comment..."
+                maxLength={1000}
+                rows={3}
+              />
+              <button type="submit">Post Comment</button>
+            </form>
+          ) : (
+            <p className="login-prompt">Login to add comments</p>
+          )}
         </div>
       )}
     </div>
@@ -97,7 +100,7 @@ function CommentSection({ featureRequestId, currentUserId }) {
 
 CommentSection.propTypes = {
   featureRequestId: PropTypes.number.isRequired,
-  currentUserId: PropTypes.number.isRequired
+  isAuthenticated: PropTypes.bool.isRequired
 };
 
 export default CommentSection;
